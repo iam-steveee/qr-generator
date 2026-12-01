@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7fb">
+  <meta name="description" content="A cute, simple QR code generator. Turn any website link into a QR code in seconds.">
+  <title>Pinkie QR — make a little QR</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page-glow glow-one" aria-hidden="true"></div>
+  <div class="page-glow glow-two" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Pinkie QR home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40"><rect x="4" y="4" width="32" height="32" rx="11"/><path d="M12 12h7v7h-7zM22 12h6v6h-6zM12 22h6v6h-6zM22 22h3v3h-3zM28 27h-5v2h7v-7h-2z"/></svg>
+      </span>
+      <span>pinkie<span class="brand-light">.qr</span></span>
+    </a>
+    <span class="top-note"><span class="sparkle">✳</span> tiny links, lovely scans</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR LITTLE QR CORNER</div>
+      <h1>Make a QR code.<br><span>Make it cute.</span></h1>
+      <p class="hero-copy">Turn any link into a scannable QR code in just a few clicks. Simple, quick, and ready to share.</p>
+      <div class="floating-doodle doodle-heart" aria-hidden="true">♡</div>
+      <div class="floating-doodle doodle-star" aria-hidden="true">✦</div>
+    </section>
+
+    <section class="generator-card" aria-label="QR code generator">
+      <div class="card-heading">
+        <div>
+          <span class="section-kicker">LET'S MAKE ONE</span>
+          <h2>Your link goes here</h2>
+        </div>
+        <span class="card-sticker" aria-hidden="true">♡</span>
+      </div>
+
+      <form id="qr-form" novalidate>
+        <label for="url-input">Website or URL</label>
+        <div class="input-wrap" id="input-wrap">
+          <span class="link-icon" aria-hidden="true">↗</span>
+          <input id="url-input" name="url" type="text" inputmode="url" autocomplete="url"
+                 spellcheck="false" placeholder="https://example.com" value="https://example.com"
+                 aria-describedby="url-help url-error">
+          <button class="clear-button" id="clear-button" type="button" aria-label="Clear link" title="Clear">×</button>
+        </div>
+        <p class="field-help" id="url-help">Paste a full link, like https://example.com</p>
+        <p class="field-error" id="url-error" role="alert"></p>
+        <button class="generate-button" type="submit">
+          <span>Generate QR code</span>
+          <span class="button-arrow" aria-hidden="true">↗</span>
+        </button>
+      </form>
+
+      <div class="result-area" id="result-area" aria-live="polite">
+        <div class="result-divider"><span></span><p>YOUR QR CODE</p><span></span></div>
+        <div class="qr-stage" id="qr-stage">
+          <div class="qr-placeholder" id="qr-placeholder">
+            <span class="placeholder-icon">♡</span>
+            <strong>Your QR will appear here</strong>
+            <small>Enter a link and tap generate</small>
+          </div>
+          <div id="qrcode" class="qr-code" aria-label="Generated QR code"></div>
+        </div>
+        <p class="result-url" id="result-url"></p>
+        <div class="result-actions" id="result-actions" hidden>
+          <button class="download-button" id="download-button" type="button">
+            <span aria-hidden="true">↓</span> Download PNG
+          </button>
+          <button class="copy-button" id="copy-button" type="button">
+            <span aria-hidden="true">▢</span> Copy link
+          </button>
+        </div>
+        <p class="privacy-note"><span aria-hidden="true">♡</span> Your link is processed in your browser. Nothing is uploaded.</p>
+      </div>
+    </section>
+
+    <section class="how-it-works">
+      <div class="mini-flower" aria-hidden="true">✿</div>
+      <h2>Easy as one, two, scan.</h2>
+      <div class="steps">
+        <div class="step"><span class="step-number">01</span><div><strong>Paste your link</strong><p>Any website URL you want to share.</p></div></div>
+        <div class="step"><span class="step-number">02</span><div><strong>Make your QR</strong><p>We'll turn your link into a QR code.</p></div></div>
+        <div class="step"><span class="step-number">03</span><div><strong>Save & share</strong><p>Download it and let people scan away.</p></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Made with <span class="footer-heart">♥</span> and a little pink</span>
+    <span class="footer-brand">pinkie.qr</span>
+  </footer>
+</body>
+</html>
